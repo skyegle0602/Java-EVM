@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "0808743b7808947177c3ed28d6aa6090",
+    "identityHash": "c0cc8eaba6e843d2c4ebf8279e73b07b",
     "entities": [
       {
         "tableName": "EthereumBalance",
@@ -72,7 +72,7 @@
       },
       {
         "tableName": "EthereumTransaction",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`hash` TEXT NOT NULL, `nonce` INTEGER NOT NULL, `input` TEXT NOT NULL, `from` TEXT NOT NULL, `to` TEXT NOT NULL, `value` TEXT NOT NULL, `gasLimit` INTEGER NOT NULL, `gasPriceInWei` INTEGER NOT NULL, `timeStamp` INTEGER NOT NULL, `contractAddress` TEXT NOT NULL, `blockHash` TEXT NOT NULL, `blockNumber` INTEGER NOT NULL, `confirmations` INTEGER NOT NULL, `gasUsed` TEXT NOT NULL, `cumulativeGasUsed` TEXT NOT NULL, `iserror` TEXT NOT NULL, `transactionIndex` TEXT NOT NULL, `txReceiptStatus` TEXT NOT NULL, PRIMARY KEY(`hash`, `contractAddress`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`hash` TEXT NOT NULL, `nonce` INTEGER NOT NULL, `input` TEXT NOT NULL, `from` TEXT NOT NULL, `to` TEXT NOT NULL, `value` TEXT NOT NULL, `gasLimit` INTEGER NOT NULL, `gasPriceInWei` INTEGER NOT NULL, `timeStamp` INTEGER NOT NULL, `contractAddress` TEXT NOT NULL, `blockHash` TEXT NOT NULL, `blockNumber` INTEGER, `confirmations` INTEGER NOT NULL, `gasUsed` TEXT NOT NULL, `cumulativeGasUsed` TEXT NOT NULL, `iserror` TEXT NOT NULL, `transactionIndex` TEXT NOT NULL, `txReceiptStatus` TEXT NOT NULL, PRIMARY KEY(`hash`, `contractAddress`))",
         "fields": [
           {
             "fieldPath": "hash",
@@ -144,7 +144,7 @@
             "fieldPath": "blockNumber",
             "columnName": "blockNumber",
             "affinity": "INTEGER",
-            "notNull": true
+            "notNull": false
           },
           {
             "fieldPath": "confirmations",
@@ -196,7 +196,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, \"0808743b7808947177c3ed28d6aa6090\")"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, \"c0cc8eaba6e843d2c4ebf8279e73b07b\")"
     ]
   }
 }
