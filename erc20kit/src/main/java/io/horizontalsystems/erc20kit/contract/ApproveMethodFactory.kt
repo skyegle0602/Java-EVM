@@ -7,7 +7,7 @@ import io.horizontalsystems.ethereumkit.spv.core.toBigInteger
 
 object ApproveMethodFactory : ContractMethodFactory {
 
-    override val methodId = ContractMethodHelper.getMethodId("approve(address,uint256)")
+    override val methodId = ContractMethodHelper.getMethodId(ApproveMethod.methodSignature)
 
     override fun createMethod(inputArguments: ByteArray): ApproveMethod {
         val address = Address(inputArguments.copyOfRange(12, 32))
