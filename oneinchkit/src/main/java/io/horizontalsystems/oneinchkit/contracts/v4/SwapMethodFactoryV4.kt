@@ -13,7 +13,7 @@ class SwapMethodFactoryV4 : ContractMethodFactory {
     override fun createMethod(inputArguments: ByteArray): ContractMethod {
         val argumentTypes = listOf(
                 Address::class,
-                ContractMethodHelper.StructParameter(listOf(Address::class, Address::class, Address::class, Address::class, BigInteger::class, BigInteger::class, BigInteger::class, ByteArray::class)),
+                ContractMethodHelper.DynamicStruct(listOf(Address::class, Address::class, Address::class, Address::class, BigInteger::class, BigInteger::class, BigInteger::class, ByteArray::class)),
                 ByteArray::class
         )
         val parsedArguments = ContractMethodHelper.decodeABI(inputArguments, argumentTypes)
